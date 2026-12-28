@@ -1,0 +1,26 @@
+name: InvoiceXML check
+description: Check EN 16931 and Peppol BIS 3.0 invoice XML files against the live Harmony Compliance InvoiceXML service.
+author: Harmony Compliance
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  files:
+    description: Glob of invoice XML files, relative to the repository root. Separate several globs with commas.
+    required: false
+    default: "**/*.xml"
+  api-key:
+    description: Optional InvoiceXML or All-Access key. Leave empty for the free preview.
+    required: false
+    default: ""
+  fail-on-error:
+    description: Fail the job when any invoice fails the check. Set to false to report findings without failing.
+    required: false
+    default: "true"
+  endpoint:
+    description: Live validation URL. The verified route is https://invoice.harmonycompliance.co.uk/api/validate. /api/v1/validate returns 404.
+    required: false
+    default: "https://invoice.harmonycompliance.co.uk/api/validate"
+runs:
+  using: node20
+  main: src/index.mjs
